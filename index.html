@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to the AI Generation — Future Intelligence Guide</title>
+  <style>
+    /* =========================
+       CSS VARIABLES & THEME
+       ========================= */
+    :root {
+      --bg: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --secondary: #06b6d4;
+      --accent: #ec4899;
+      --border: rgba(15, 23, 42, 0.12);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      --gradient: linear-gradient(135deg, #4f46e5, #06b6d4, #ec4899);
+    }
+
+    /* Dark Mode via hidden checkbox */
+    #theme-toggle:checked ~ .app {
+      --bg: #050814;
+      --surface: rgba(15, 23, 42, 0.8);
+      --surface-solid: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #818cf8;
+      --secondary: #22d3ee;
+      --accent: #f472b6;
+      --border: rgba(248, 250, 252, 0.14);
+      --shadow: 0 25px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #050814;
+      overflow-x: hidden;
+    }
+
+    #theme-toggle,
+    #enter-site,
+    #mode-desktop,
+    #mode-mobile {
+      display: none;
+    }
+
+    /* =========================
+       WELCOME INTRO OVERLAY
+       ========================= */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.35), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.3), transparent 40%),
+        linear-gradient(160deg, #050814, #0f172a 55%, #1e1b4b);
+      color: #ffffff;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+    }
+
+    .welcome-card {
+      max-width: 720px;
+      width: 100%;
+      padding: 3rem 2.2rem;
+      border-radius: 30px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      animation: fadeUp 0.9s ease;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      padding: 0.45rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.12);
+      color: #67e8f9;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    .welcome-screen h1 {
+      font-size: clamp(2.1rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #818cf8, #22d3ee, #f472b6, #818cf8);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientShift 4.5s linear infinite;
+    }
+
+    .welcome-screen p {
+      color: #cbd5e1;
+      font-size: 1.06rem;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .view-picker-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #94a3b8;
+      margin-bottom: 0.9rem;
+      font-weight: 700;
+    }
+
+    .view-picker {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+    }
+
+    .view-option {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+
+    .view-option:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.65);
+    }
+
+    #mode-desktop:checked ~ .welcome-screen .opt-desktop,
+    #mode-mobile:checked ~ .welcome-screen .opt-mobile {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.45), rgba(6, 182, 212, 0.45));
+      border-color: #22d3ee;
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+    }
+
+    .enter-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.5rem;
+      border-radius: 999px;
+      background: var(--gradient);
+      background-size: 200% auto;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.06rem;
+      box-shadow: 0 15px 35px rgba(79, 70, 229, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gradientShift 4s linear infinite, bounceSlow 3s infinite;
+    }
+
+    .enter-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 20px 45px rgba(236, 72, 153, 0.55);
+    }
+
+    #enter-site:checked ~ .welcome-screen {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* =========================
+       MAIN APP & VIEWPORT MODES
+       ========================= */
+    .app {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.45s ease, color 0.45s ease;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .viewport-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: max-width 0.5s ease, margin 0.5s ease, border-radius 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    #mode-mobile:checked ~ .app .viewport-shell {
+      max-width: 430px;
+      margin: 1.5rem auto;
+      min-height: calc(100vh - 3rem);
+      border-radius: 36px;
+      border: 6px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    #mode-desktop:checked ~ .app .header-opt-desktop,
+    #mode-mobile:checked ~ .app .header-opt-mobile {
+      background: var(--gradient);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    #mode-mobile:checked ~ .app .grid-3,
+    #mode-mobile:checked ~ .app .grid-2,
+    #mode-mobile:checked ~ .app .media-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #mode-mobile:checked ~ .app .nav {
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Ambient blobs */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.32;
+      animation: floatBlob 14s infinite ease-in-out alternate;
+    }
+
+    .blob-1 { width: 340px; height: 340px; background: var(--primary); top: -80px; left: -80px; }
+    .blob-2 { width: 400px; height: 400px; background: var(--secondary); bottom: 5%; right: -100px; animation-delay: -5s; }
+    .blob-3 { width: 280px; height: 280px; background: var(--accent); top: 45%; left: 38%; animation-delay: -9s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, -35px) scale(1.12); }
+      100% { transform: translate(-35px, 40px) scale(0.95); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(34, 211, 238, 0); }
+    }
+
+    /* =========================
+       HEADER & NAV
+       ========================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0.9rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      background: var(--gradient);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientShift 5s linear infinite;
+      text-decoration: none;
+    }
+
+    nav,
+    .header-tools {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn,
+    .tool-btn {
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      transition: transform 0.25s ease, background 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+
+    .nav-btn:hover,
+    .tool-btn:hover {
+      background: var(--gradient);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+
+    .theme-btn .dark-label { display: none; }
+    #theme-toggle:checked ~ .app .theme-btn .light-label { display: none; }
+    #theme-toggle:checked ~ .app .theme-btn .dark-label { display: inline; }
+
+    /* =========================
+       MULTI-PAGE ROUTING (:target)
+       ========================= */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: auto;
+      padding: 2.5rem 1.3rem 4rem;
+    }
+
+    .page {
+      display: none;
+      animation: fadeUp 0.6s ease;
+    }
+
+    #home { display: block; }
+    body:has(.page:target) #home { display: none; }
+    .page:target { display: block; }
+
+    /* =========================
+       BUTTONS & HEADERS
+       ========================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.7rem;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      background-size: 200% auto;
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.35);
+      animation: gradientShift 5s linear infinite;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover { transform: translateY(-3px) scale(1.03); }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.4rem;
+    }
+
+    .page-header h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 0.6rem;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.04rem;
+      line-height: 1.65;
+    }
+
+    /* =========================
+       PAGE 1: HOME
+       ========================= */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.8fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      padding: clamp(1.5rem, 4vw, 3.2rem);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(79, 70, 229, 0.12), transparent 42%),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 1.4rem;
+      animation: pulseGlow 2.8s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      background: var(--gradient);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientShift 4s linear infinite;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 0 2rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: flex-start;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 390px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: #080f20;
+      box-shadow: 0 24px 55px rgba(2, 8, 23, 0.28);
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 30% 0 0;
+      background: linear-gradient(transparent, rgba(2, 8, 23, 0.82));
+      pointer-events: none;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: center 38%;
+      transition: transform 0.7s ease;
+    }
+
+    .hero-visual:hover img { transform: scale(1.04); }
+
+    .hero-caption {
+      position: absolute;
+      z-index: 1;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      left: 1.2rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.62);
+      color: #fff;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-caption strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .hero-caption span {
+      color: #cbd5e1;
+      font-size: 0.86rem;
+    }
+
+    .home-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.3rem;
+    }
+
+    .home-highlight {
+      display: grid;
+      gap: 0.45rem;
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .home-highlight:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .home-highlight span:first-child {
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .home-highlight strong { font-size: 1.05rem; }
+    .home-highlight span:last-child { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+
+    /* =========================
+       CARDS & GRIDS
+       ========================= */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.9rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+
+    .card:hover::before { transform: translateX(100%); }
+    .card:hover { transform: translateY(-8px); border-color: var(--primary); }
+
+    .icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      background: var(--gradient);
+      color: #fff;
+      margin-bottom: 1.1rem;
+      animation: bounceSlow 4s infinite ease-in-out;
+    }
+
+    .card h3 { margin-bottom: 0.65rem; font-size: 1.22rem; }
+    .card p { color: var(--muted); line-height: 1.68; font-size: 0.95rem; }
+
+    /* Highlight Banner */
+    .insight-banner {
+      margin-top: 2rem;
+      padding: 2rem;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(6, 182, 212, 0.14));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .insight-banner h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.7rem;
+      color: var(--primary);
+    }
+
+    .insight-banner p {
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 0.98rem;
+    }
+
+    /* =========================
+       TIMELINE (COMING GENERATION)
+       ========================= */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      border-left: 3px solid var(--primary);
+      padding-left: 1.5rem;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(6px);
+      border-color: var(--secondary);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.02rem;
+      top: 1.5rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gradient);
+      box-shadow: 0 0 12px var(--secondary);
+    }
+
+    .era-tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* =========================
+       MEDIA SHOWCASE
+       ========================= */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--secondary);
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #080f20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .media-frame video {
+      z-index: 1;
+      object-fit: contain;
+      background: #080f20;
+    }
+
+    .credit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .media-card h3 { margin-top: 0.75rem; font-size: 1.2rem; }
+    .media-card p { color: var(--muted); margin-top: 0.35rem; font-size: 0.93rem; line-height: 1.55; }
+
+    .page-footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 2.4rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.6rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p { margin-right: auto; margin-left: auto; }
+      .cta-group { justify-content: center; }
+      .hero-visual { width: min(100%, 420px); min-height: 0; margin: 0 auto; }
+      .home-highlights { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pure CSS Toggles -->
+  <input type="radio" name="viewmode" id="mode-desktop" checked />
+  <input type="radio" name="viewmode" id="mode-mobile" />
+  <input type="checkbox" id="enter-site" />
+  <input type="checkbox" id="theme-toggle" />
+
+  <!-- WELCOME SCREEN (Appears FIRST) -->
+  <div class="welcome-screen">
+    <div class="welcome-card">
+      <div class="welcome-badge">🚀 Next Era Initiated</div>
+      <h1>Welcome to the AI Generation</h1>
+      <p>
+        Explore how Artificial Intelligence works today, what the coming advanced
+        generation of technology will bring, plus Google Flow Studio video and
+        Gemini Nano Banana imagery.
+      </p>
+
+      <div class="view-picker-title">Select View Mode</div>
+      <div class="view-picker">
+        <label for="mode-desktop" class="view-option opt-desktop">🖥️ Desktop View</label>
+        <label for="mode-mobile" class="view-option opt-mobile">📱 Mobile View</label>
+      </div>
+
+      <label for="enter-site" class="enter-btn">Enter Experience →</label>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="app">
+    <div class="bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="viewport-shell">
+      <header>
+        <div class="nav">
+          <a href="#home" class="logo">⚡ AI Gen Hub</a>
+
+          <nav>
+            <a href="#home" class="nav-btn">Home</a>
+            <a href="#info" class="nav-btn">AI Info</a>
+            <a href="#future" class="nav-btn">Coming Gen</a>
+            <a href="#media" class="nav-btn">Pic & Video</a>
+          </nav>
+
+          <div class="header-tools">
+            <label for="mode-desktop" class="tool-btn header-opt-desktop" title="Desktop View">🖥️</label>
+            <label for="mode-mobile" class="tool-btn header-opt-mobile" title="Mobile View">📱</label>
+            <label for="theme-toggle" class="tool-btn theme-btn" title="Switch Theme">
+              <span class="light-label">🌙 Dark</span>
+              <span class="dark-label">☀️ Light</span>
+            </label>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- PAGE 1: HOME -->
+        <section id="home" class="page">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="pill-tag">✨ Welcome to the AI Generation</div>
+              <h1>Understanding AI & the <span>Coming Advanced Era</span></h1>
+              <p>
+                From creative tools to discoveries that can change the world, explore
+                how artificial intelligence is shaping what comes next.
+              </p>
+              <div class="cta-group">
+                <a href="#info" class="btn btn-primary">Explore AI Info →</a>
+                <a href="#media" class="btn btn-outline">Watch the showcase</a>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <img src="ai.jpg" alt="Futuristic AI-generated city and technology artwork" />
+              <div class="hero-caption">
+                <strong>A new era of imagination</strong>
+                <span>Ideas, intelligence, and creativity—connected.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-highlights" aria-label="Explore the AI Generation Hub">
+            <a href="#info" class="home-highlight">
+              <span>01 / TODAY</span>
+              <strong>AI, made clear</strong>
+              <span>Discover how today's AI learns and helps people.</span>
+            </a>
+            <a href="#future" class="home-highlight">
+              <span>02 / WHAT'S NEXT</span>
+              <strong>Imagine the future</strong>
+              <span>Explore emerging ideas and the next generation.</span>
+            </a>
+            <a href="#media" class="home-highlight">
+              <span>03 / WATCH & SEE</span>
+              <strong>Step into the showcase</strong>
+              <span>View the artwork and play the AI-generated video.</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- PAGE 2: AI INFORMATION TODAY -->
+        <section id="info" class="page">
+          <div class="page-header">
+            <h2>What Is Artificial Intelligence Today?</h2>
+            <p>A clear guide to how modern AI systems learn, reason, and transform everyday life.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="icon-box">🧠</div>
+              <h3>Neural Networks & Deep Learning</h3>
+              <p>
+                Modern AI learns from vast patterns in text, images, audio, and code using
+                layered artificial neurons. Instead of being told every rule manually, models
+                improve by predicting outcomes and adjusting internal weights.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon-box">🌐</div>
+              <h3>Multimodal Intelligence</h3>
+              <p>
+                Today's leading models do not just read text—they understand pictures, video,
+                voice, and live context at the same time. That allows seamless conversations
+                across every medium you use.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon-box">🎬</div>
+              <h3>Generative Media</h3>
+              <p>
+                Creative engines like <strong>Google Flow Studio</strong> bring cinematic video
+                storytelling to life, while <strong>Gemini's Nano Banana</strong> transforms
+                ideas into detailed imagery in seconds.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon-box">💻</div>
+              <h3>AI-Assisted Engineering</h3>
+              <p>
+                Developers now collaborate with AI to architect websites, debug complex code,
+                automate testing, and turn rough ideas into working products in a fraction of
+                the traditional time.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon-box">🎓</div>
+              <h3>Adaptive Education</h3>
+              <p>
+                AI acts like an on-demand tutor—breaking down physics derivations, chemistry
+                equations, mathematics, and programming logic tailored to each student's pace.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon-box">🛡️</div>
+              <h3>Safety & Ethics</h3>
+              <p>
+                As AI becomes more powerful, developers focus on accuracy, bias reduction,
+                privacy protection, and transparency so technology stays helpful and trustworthy.
+              </p>
+            </article>
+          </div>
+
+          <div class="insight-banner">
+            <h3>💡 Why This Moment Matters</h3>
+            <p>
+              Just as electricity powered the industrial era and the internet connected the world,
+              Artificial Intelligence acts as an <strong>intelligence amplifier</strong>. It lowers
+              technical barriers so students, artists, and innovators anywhere can build things that
+              once required entire studios or research labs.
+            </p>
+          </div>
+
+          <div class="page-footer-nav">
+            <a href="#home" class="btn btn-outline">← Back Home</a>
+            <a href="#future" class="btn btn-primary">Explore Coming Generation →</a>
+          </div>
+        </section>
+
+        <!-- PAGE 3: COMING ADVANCED GENERATION -->
+        <section id="future" class="page">
+          <div class="page-header">
+            <h2>The Coming Advanced Generation</h2>
+            <p>Six breakthrough technologies poised to redefine how humanity lives, works, and discovers.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="icon-box">🤖</div>
+              <h3>Autonomous AI Agents</h3>
+              <p>
+                Future AI will move beyond answering single prompts to planning and completing
+                multi-step goals independently—researching, organizing workflows, writing software,
+                and coordinating across apps while keeping humans in control.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon-box">🦾</div>
+              <h3>Embodied AI & Humanoid Robotics</h3>
+              <p>
+                Combining advanced reasoning with real-world sensors allows robots to navigate
+                homes, hospitals, and factories safely—assisting with physical tasks, elder care,
+                and hazardous environments.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon-box">⚛️</div>
+              <h3>Quantum Computing + AI</h3>
+              <p>
+                Hybrid quantum-AI systems will simulate complex molecular structures in minutes,
+                accelerating breakthroughs in clean battery storage, climate modeling, and
+                next-generation materials.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon-box">🧬</div>
+              <h3>AI in Medicine & Biotech</h3>
+              <p>
+                Predictive AI models are helping scientists discover targeted treatments faster,
+                detect diseases earlier from medical scans, and personalize healthcare based on
+                individual biology.
+              </p>
+            </article>
+          </div>
+
+          <!-- Roadmap Timeline -->
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="era-tag">NEAR TERM</span>
+              <h4>Personalized AI Companions & Edge AI</h4>
+              <p>
+                Lightweight, ultra-fast models running directly on phones and laptops with strong
+                privacy, real-time translation, and context-aware daily assistance.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="era-tag">MID TERM</span>
+              <h4>Collaborative Multi-Agent Ecosystems</h4>
+              <p>
+                Specialized AI teams working together—one agent designing, another coding, another
+                verifying security—to dramatically speed up science, design, and engineering.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="era-tag">LONG TERM</span>
+              <h4>Artificial General Intelligence (AGI)</h4>
+              <p>
+                Systems capable of broad, flexible reasoning across unfamiliar domains, partnering
+                with humans to solve grand challenges in clean energy, medicine, and space exploration.
+              </p>
+            </div>
+          </div>
+
+          <div class="page-footer-nav">
+            <a href="#info" class="btn btn-outline">← Back to AI Info</a>
+            <a href="#media" class="btn btn-primary">Go to Pic & Video →</a>
+          </div>
+        </section>
+
+        <!-- PAGE 4: MEDIA SHOWCASE -->
+        <section id="media" class="page">
+          <div class="page-header">
+            <h2>AI Media Showcase</h2>
+            <p>Place your picture and video files in the same folder to display them right here.</p>
+          </div>
+
+          <div class="media-grid">
+            <div class="media-card">
+              <div class="media-frame">
+                <img src="ai.jpg" alt="AI-generated futuristic city artwork" />
+              </div>
+              <span class="credit-badge">🍌 Made with Nano Banana of Gemini</span>
+              <h3>AI Generated Picture</h3>
+              <p>This picture is made of Nano Banana of Gemini.</p>
+            </div>
+
+            <div class="media-card">
+              <div class="media-frame">
+                <video controls playsinline preload="metadata" aria-label="AI-generated video made with Google Flow Studio">
+                  <source src="vdo.mp4.mp4" type="video/mp4" />
+                  Your browser does not support MP4 video playback.
+                </video>
+              </div>
+              <span class="credit-badge">🎬 Made with Google Flow Studio</span>
+              <h3>AI Generated Video</h3>
+              <p>This video is made using Google Flow Studio.</p>
+            </div>
+          </div>
+
+          <div class="page-footer-nav">
+            <a href="#future" class="btn btn-outline">← Back to Coming Gen</a>
+            <a href="#home" class="btn btn-primary">Back Home</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>© 2026 AI Generation Hub — Pure HTML & CSS Edition</p>
+      </footer>
+    </div>
+  </div>
+
+</body>
+</html>
